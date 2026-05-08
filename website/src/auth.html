@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyFlow — Welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+
+  <!-- ANIMATED BACKGROUND GRID -->
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- LEFT PANEL — BRANDING -->
+  <div class="left-panel">
+    <div class="left-inner">
+      <div class="logo">
+        <div class="logo-icon">SF</div>
+        <span class="logo-name">StudyFlow</span>
+      </div>
+
+      <div class="brand-hero">
+        <h1 class="brand-title">
+          Master your<br>
+          <em>academic</em><br>
+          journey.
+        </h1>
+        <p class="brand-sub">
+          The task manager built for students who demand more from their study sessions.
+        </p>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item" style="--d:0s">
+          <div class="feature-dot"></div>
+          <span>Smart deadline tracking</span>
+        </div>
+        <div class="feature-item" style="--d:0.1s">
+          <div class="feature-dot"></div>
+          <span>Subject-based organisation</span>
+        </div>
+        <div class="feature-item" style="--d:0.2s">
+          <div class="feature-dot"></div>
+          <span>Progress analytics & streaks</span>
+        </div>
+        <div class="feature-item" style="--d:0.3s">
+          <div class="feature-dot"></div>
+          <span>Real-time task board</span>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="test-quote">"StudyFlow completely changed how I manage my coursework. I went from overwhelmed to organised in a week."</div>
+        <div class="test-author">
+          <div class="test-avatar">MR</div>
+          <div>
+            <div class="test-name">Maria R.</div>
+            <div class="test-role">Engineering Student, Y2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating stat badges -->
+    <div class="float-badge badge-1">
+      <span class="badge-num">12k+</span>
+      <span class="badge-label">Students</span>
+    </div>
+    <div class="float-badge badge-2">
+      <span class="badge-num">🔥 98%</span>
+      <span class="badge-label">Satisfaction</span>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL — AUTH FORMS -->
+  <div class="right-panel">
+    <div class="auth-container">
+
+      <!-- TAB SWITCHER -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login">Sign In</button>
+        <button class="auth-tab" id="tab-register">Register</button>
+        <div class="tab-slider" id="tab-slider"></div>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div class="auth-form" id="form-login">
+        <div class="form-header">
+          <h2>Welcome back</h2>
+          <p>Sign in to continue your study session</p>
+        </div>
+
+        <div class="social-btns">
+          <button class="social-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Continue with Google
+          </button>
+          <button class="social-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            Continue with GitHub
+          </button>
+        </div>
+
+        <div class="divider"><span>or sign in with email</span></div>
+
+        <div class="field-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉</span>
+            <input type="email" id="login-email" placeholder="your@university.edu" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>
+            Password
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </label>
+          <div class="input-wrap">
+            <span class="input-icon">⚿</span>
+            <input type="password" id="login-pass" placeholder="••••••••" />
+            <button class="toggle-pass" data-target="login-pass">👁</button>
+          </div>
+        </div>
+
+        <div class="checkbox-row">
+          <label class="checkbox-label">
+            <input type="checkbox" checked />
+            <span class="checkmark"></span>
+            Remember me for 30 days
+          </label>
+        </div>
+
+        <div class="error-msg" id="login-error"></div>
+
+        <button class="submit-btn" id="login-btn">
+          <span>Sign In</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+        <p class="switch-text">
+          Don't have an account?
+          <a href="#" id="go-register">Create one free →</a>
+        </p>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div class="auth-form hidden" id="form-register">
+        <div class="form-header">
+          <h2>Create account</h2>
+          <p>Join thousands of students already using StudyFlow</p>
+        </div>
+
+        <div class="social-btns">
+          <button class="social-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Sign up with Google
+          </button>
+        </div>
+
+        <div class="divider"><span>or register with email</span></div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>First Name</label>
+            <div class="input-wrap">
+              <span class="input-icon">◎</span>
+              <input type="text" id="reg-fname" placeholder="Alex" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Last Name</label>
+            <div class="input-wrap">
+              <span class="input-icon">◎</span>
+              <input type="text" id="reg-lname" placeholder="Johnson" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>University Email</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉</span>
+            <input type="email" id="reg-email" placeholder="your@university.edu" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>Course / Major</label>
+            <div class="input-wrap">
+              <span class="input-icon">◈</span>
+              <input type="text" id="reg-course" placeholder="Computer Science" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Year</label>
+            <div class="input-wrap">
+              <span class="input-icon">#</span>
+              <select id="reg-year">
+                <option value="">Select…</option>
+                <option>Year 1</option>
+                <option>Year 2</option>
+                <option>Year 3</option>
+                <option>Year 4</option>
+                <option>Postgrad</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">⚿</span>
+            <input type="password" id="reg-pass" placeholder="Min. 8 characters" />
+            <button class="toggle-pass" data-target="reg-pass">👁</button>
+          </div>
+          <div class="password-strength" id="pass-strength">
+            <div class="strength-bar">
+              <div class="strength-fill" id="strength-fill"></div>
+            </div>
+            <span class="strength-label" id="strength-label">Enter a password</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Confirm Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">⚿</span>
+            <input type="password" id="reg-confirm" placeholder="••••••••" />
+          </div>
+        </div>
+
+        <div class="checkbox-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="reg-terms" />
+            <span class="checkmark"></span>
+            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+          </label>
+        </div>
+
+        <div class="error-msg" id="reg-error"></div>
+
+        <button class="submit-btn" id="register-btn">
+          <span>Create Account</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+        <p class="switch-text">
+          Already have an account?
+          <a href="#" id="go-login">Sign in →</a>
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="auth-footer">
+      <span class="mono-sm">© 2025 StudyFlow</span>
+      <span class="mono-sm">·</span>
+      <a href="#" class="mono-sm">Privacy</a>
+      <span class="mono-sm">·</span>
+      <a href="#" class="mono-sm">Terms</a>
+    </div>
+  </div>
+
+  <script>
+  // ── TAB SWITCHING ──────────────────────────────────────────
+  const tabLogin    = document.getElementById("tab-login");
+  const tabRegister = document.getElementById("tab-register");
+  const formLogin   = document.getElementById("form-login");
+  const formReg     = document.getElementById("form-register");
+  const slider      = document.getElementById("tab-slider");
+
+  function showLogin() {
+    tabLogin.classList.add("active");
+    tabRegister.classList.remove("active");
+    formLogin.classList.remove("hidden");
+    formReg.classList.add("hidden");
+    slider.style.transform = "translateX(0)";
+  }
+
+  function showRegister() {
+    tabRegister.classList.add("active");
+    tabLogin.classList.remove("active");
+    formReg.classList.remove("hidden");
+    formLogin.classList.add("hidden");
+    slider.style.transform = "translateX(100%)";
+  }
+
+  tabLogin.addEventListener("click", showLogin);
+  tabRegister.addEventListener("click", showRegister);
+  document.getElementById("go-register").addEventListener("click", e => { e.preventDefault(); showRegister(); });
+  document.getElementById("go-login").addEventListener("click", e => { e.preventDefault(); showLogin(); });
+
+  // ── PASSWORD TOGGLE ────────────────────────────────────────
+  document.querySelectorAll(".toggle-pass").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const inp = document.getElementById(btn.dataset.target);
+      inp.type = inp.type === "password" ? "text" : "password";
+      btn.textContent = inp.type === "password" ? "👁" : "🙈";
+    });
+  });
+
+  // ── PASSWORD STRENGTH ──────────────────────────────────────
+  const regPass = document.getElementById("reg-pass");
+  const fill    = document.getElementById("strength-fill");
+  const label   = document.getElementById("strength-label");
+
+  regPass && regPass.addEventListener("input", () => {
+    const v = regPass.value;
+    let score = 0;
+    if (v.length >= 8) score++;
+    if (/[A-Z]/.test(v)) score++;
+    if (/[0-9]/.test(v)) score++;
+    if (/[^A-Za-z0-9]/.test(v)) score++;
+    const levels = [
+      { pct: "0%",   col: "transparent", text: "Enter a password" },
+      { pct: "25%",  col: "#f87171",     text: "Weak" },
+      { pct: "50%",  col: "#f59e0b",     text: "Fair" },
+      { pct: "75%",  col: "#facc15",     text: "Good" },
+      { pct: "100%", col: "#4ade80",     text: "Strong 🎉" },
+    ];
+    const l = levels[score];
+    fill.style.width = l.pct;
+    fill.style.background = l.col;
+    label.textContent = v.length === 0 ? "Enter a password" : l.text;
+    label.style.color = l.col === "transparent" ? "var(--text-muted)" : l.col;
+  });
+
+  // ── LOGIN ──────────────────────────────────────────────────
+  document.getElementById("login-btn").addEventListener("click", () => {
+    const email = document.getElementById("login-email").value.trim();
+    const pass  = document.getElementById("login-pass").value;
+    const err   = document.getElementById("login-error");
+
+    if (!email || !pass) {
+      showError(err, "Please fill in all fields.");
+      return;
+    }
+    if (!email.includes("@")) {
+      showError(err, "Please enter a valid email address.");
+      return;
+    }
+
+    // Simulate login — check localStorage for registered users
+    const users = JSON.parse(localStorage.getItem("sf_users") || "[]");
+    const user  = users.find(u => u.email === email && u.pass === pass);
+
+    if (user || (email === "demo@study.com" && pass === "demo1234")) {
+      const u = user || { fname: "Alex", lname: "Johnson", course: "Computer Science", year: "Year 3" };
+      localStorage.setItem("sf_current_user", JSON.stringify(u));
+      err.textContent = "";
+      btnSuccess(document.getElementById("login-btn"), "Signing in…");
+      setTimeout(() => { window.location.href = "index.html"; }, 1000);
+    } else {
+      showError(err, "Invalid email or password. Try demo@study.com / demo1234");
+    }
+  });
+
+  // ── REGISTER ───────────────────────────────────────────────
+  document.getElementById("register-btn").addEventListener("click", () => {
+    const fname   = document.getElementById("reg-fname").value.trim();
+    const lname   = document.getElementById("reg-lname").value.trim();
+    const email   = document.getElementById("reg-email").value.trim();
+    const course  = document.getElementById("reg-course").value.trim();
+    const year    = document.getElementById("reg-year").value;
+    const pass    = document.getElementById("reg-pass").value;
+    const confirm = document.getElementById("reg-confirm").value;
+    const terms   = document.getElementById("reg-terms").checked;
+    const err     = document.getElementById("reg-error");
+
+    if (!fname || !lname || !email || !pass || !confirm) {
+      showError(err, "Please fill in all required fields."); return;
+    }
+    if (!email.includes("@")) {
+      showError(err, "Please enter a valid email address."); return;
+    }
+    if (pass.length < 8) {
+      showError(err, "Password must be at least 8 characters."); return;
+    }
+    if (pass !== confirm) {
+      showError(err, "Passwords do not match."); return;
+    }
+    if (!terms) {
+      showError(err, "Please accept the Terms of Service to continue."); return;
+    }
+
+    const users = JSON.parse(localStorage.getItem("sf_users") || "[]");
+    if (users.find(u => u.email === email)) {
+      showError(err, "An account with this email already exists."); return;
+    }
+
+    const newUser = { fname, lname, email, pass, course, year };
+    users.push(newUser);
+    localStorage.setItem("sf_users", JSON.stringify(users));
+    localStorage.setItem("sf_current_user", JSON.stringify(newUser));
+    // Clear old tasks so new user starts fresh
+    localStorage.removeItem("sf_tasks");
+
+    err.textContent = "";
+    btnSuccess(document.getElementById("register-btn"), "Account created!");
+    setTimeout(() => { window.location.href = "index.html"; }, 1000);
+  });
+
+  // ── HELPERS ────────────────────────────────────────────────
+  function showError(el, msg) {
+    el.textContent = msg;
+    el.classList.add("shake");
+    setTimeout(() => el.classList.remove("shake"), 500);
+  }
+
+  function btnSuccess(btn, msg) {
+    btn.querySelector("span").textContent = msg;
+    btn.style.background = "#4ade80";
+    btn.style.color = "#0e1117";
+    btn.disabled = true;
+  }
+
+  // Allow pressing Enter to submit
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    if (!formLogin.classList.contains("hidden"))
+      document.getElementById("login-btn").click();
+    else
+      document.getElementById("register-btn").click();
+  });
+  </script>
+
+</body>
+</html>

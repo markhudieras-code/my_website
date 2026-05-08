@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyFlow — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dash.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">SF</div>
+        <span>StudyFlow</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle theme">🌙</button>
+    </div>
+
+    <div class="student-card" id="profile-card" title="Click to edit profile">
+      <div class="avatar-wrap">
+        <div class="avatar" id="user-avatar">?</div>
+        <img class="avatar-photo" id="avatar-photo" src="" alt="" style="display:none" />
+        <div class="avatar-edit-badge">✎</div>
+      </div>
+      <div class="student-info">
+        <h4 id="user-name">Loading…</h4>
+        <p id="user-meta">—</p>
+      </div>
+      <div class="streak" title="Day streak">🔥<span id="streak-count">1</span></div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard"><span class="nav-icon">⊞</span>Dashboard</a>
+      <a href="#" class="nav-item" data-page="tasks"><span class="nav-icon">✓</span>All Tasks</a>
+      <a href="#" class="nav-item" data-page="schedule"><span class="nav-icon">◷</span>Schedule</a>
+      <a href="#" class="nav-item" data-page="subjects"><span class="nav-icon">◈</span>Subjects</a>
+      <a href="#" class="nav-item" data-page="analytics"><span class="nav-icon">⬡</span>Analytics</a>
+    </nav>
+
+    <div class="subject-list">
+      <p class="sidebar-subtitle">My Subjects</p>
+      <div id="sidebar-subjects"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="#" class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings</a>
+      <a href="#" class="nav-item" id="logout-btn"><span class="nav-icon">⇥</span>Sign Out</a>
+    </div>
+  </aside>
+
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+
+  <!-- MAIN -->
+  <main class="main" id="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+        <div>
+          <h1 class="page-title" id="page-title">Dashboard</h1>
+          <p class="page-date" id="today-date"></p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-bar" id="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="search-input" placeholder="Search tasks…" />
+        </div>
+        <button class="add-task-btn" id="open-modal">+ New Task</button>
+        <button class="theme-toggle-top" id="theme-toggle-top" title="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <!-- ── DASHBOARD ── -->
+    <div class="page active" id="page-dashboard">
+      <section class="stats-row">
+        <div class="stat-card" style="--delay:0s"><div class="stat-label">Total Tasks</div><div class="stat-value" id="stat-total">0</div><div class="stat-sub">This week</div></div>
+        <div class="stat-card" style="--delay:.08s"><div class="stat-label">Completed</div><div class="stat-value green" id="stat-done">0</div><div class="stat-sub">Keep going!</div></div>
+        <div class="stat-card" style="--delay:.16s"><div class="stat-label">In Progress</div><div class="stat-value yellow" id="stat-progress">0</div><div class="stat-sub">Stay focused</div></div>
+        <div class="stat-card" style="--delay:.24s"><div class="stat-label">Overdue</div><div class="stat-value red" id="stat-overdue">0</div><div class="stat-sub">Needs attention</div></div>
+      </section>
+      <div class="content-grid">
+        <section class="task-board">
+          <div class="board-header">
+            <h2>Task Board</h2>
+            <div class="filter-tabs">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="todo">To-Do</button>
+              <button class="filter-btn" data-filter="progress">In Progress</button>
+              <button class="filter-btn" data-filter="done">Done</button>
+            </div>
+          </div>
+          <div class="task-list" id="task-list"></div>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon">📚</div>
+            <p>No tasks yet — click <strong>+ New Task</strong> to get started!</p>
+          </div>
+        </section>
+        <aside class="right-panel">
+          <div class="progress-widget">
+            <h3>Today's Progress</h3>
+            <div class="ring-container">
+              <svg class="ring-svg" viewBox="0 0 120 120">
+                <circle class="ring-bg" cx="60" cy="60" r="50"/>
+                <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"/>
+              </svg>
+              <div class="ring-text"><span class="ring-pct" id="ring-pct">0%</span><span class="ring-label">done</span></div>
+            </div>
+          </div>
+          <div class="upcoming-widget">
+            <h3>Upcoming Deadlines</h3>
+            <div class="deadline-list" id="deadline-list"></div>
+          </div>
+          <div class="quote-widget">
+            <div class="quote-mark">"</div>
+            <p class="quote-text" id="quote-text"></p>
+            <p class="quote-author" id="quote-author"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ── ALL TASKS ── -->
+    <div class="page" id="page-tasks">
+      <div class="page-inner">
+        <div class="board-header">
+          <h2>All Tasks</h2>
+          <div class="filter-tabs">
+            <button class="filter-btn2 active" data-f2="all">All</button>
+            <button class="filter-btn2" data-f2="todo">To-Do</button>
+            <button class="filter-btn2" data-f2="progress">In Progress</button>
+            <button class="filter-btn2" data-f2="done">Done</button>
+          </div>
+        </div>
+        <div class="task-list" id="task-list-2"></div>
+        <div class="empty-state" id="empty-state-2"><div class="empty-icon">✅</div><p>No tasks found!</p></div>
+      </div>
+    </div>
+
+    <!-- ── SCHEDULE ── -->
+    <div class="page" id="page-schedule">
+      <div class="page-inner">
+        <div class="schedule-header">
+          <h2>Weekly Schedule</h2>
+          <div class="week-nav">
+            <button class="week-btn" id="prev-week">‹</button>
+            <span class="week-label" id="week-label"></span>
+            <button class="week-btn" id="next-week">›</button>
+          </div>
+        </div>
+        <div class="schedule-grid" id="schedule-grid"></div>
+      </div>
+    </div>
+
+    <!-- ── SUBJECTS ── -->
+    <div class="page" id="page-subjects">
+      <div class="page-inner">
+        <div class="board-header">
+          <h2>My Subjects</h2>
+          <button class="add-task-btn small" id="add-subject-btn">+ Add Subject</button>
+        </div>
+        <div class="subjects-grid" id="subjects-grid"></div>
+      </div>
+    </div>
+
+    <!-- ── ANALYTICS ── -->
+    <div class="page" id="page-analytics">
+      <div class="page-inner">
+        <h2 class="page-section-title">Analytics</h2>
+        <div class="analytics-grid">
+          <div class="analytics-card big"><h3>Tasks Completed (Last 7 Days)</h3><div class="bar-chart" id="bar-chart"></div></div>
+          <div class="analytics-card"><h3>Tasks by Subject</h3><div id="subject-breakdown"></div></div>
+          <div class="analytics-card"><h3>Priority Distribution</h3><div id="priority-breakdown"></div></div>
+          <div class="analytics-card"><h3>Completion Rate</h3><div class="completion-stat"><div class="big-pct" id="big-pct">0%</div><p>of all tasks completed</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS ── -->
+    <div class="page" id="page-settings">
+      <div class="page-inner settings-inner">
+        <h2 class="page-section-title">Settings</h2>
+
+        <div class="settings-section">
+          <h3>Appearance</h3>
+          <div class="settings-row">
+            <div><div class="settings-label">Theme</div><div class="settings-hint">Switch between dark and light mode</div></div>
+            <div class="toggle-switch-wrap">
+              <span>🌙</span>
+              <label class="toggle-switch"><input type="checkbox" id="settings-theme-toggle"><span class="toggle-slider"></span></label>
+              <span>☀️</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>Profile</h3>
+          <div class="profile-edit-form">
+            <div class="profile-pic-section">
+              <div class="profile-big-avatar" id="settings-avatar-text">?</div>
+              <img class="profile-big-photo" id="settings-avatar-photo" src="" alt="" style="display:none" />
+              <div class="profile-pic-actions">
+                <label class="upload-btn" for="profile-pic-input">📷 Change Photo</label>
+                <input type="file" id="profile-pic-input" accept="image/*" style="display:none" />
+                <button class="remove-photo-btn" id="remove-photo-btn">Remove</button>
+              </div>
+            </div>
+            <div class="profile-fields">
+              <div class="settings-field-row">
+                <div class="form-group"><label>First Name</label><input type="text" id="settings-fname" /></div>
+                <div class="form-group"><label>Last Name</label><input type="text" id="settings-lname" /></div>
+              </div>
+              <div class="form-group"><label>Email</label><input type="email" id="settings-email" /></div>
+              <div class="settings-field-row">
+                <div class="form-group"><label>Course / Major</label><input type="text" id="settings-course" /></div>
+                <div class="form-group"><label>Year</label>
+                  <select id="settings-year"><option value="">Select…</option><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Postgrad</option></select>
+                </div>
+              </div>
+              <button class="btn-save-profile" id="save-profile-btn">Save Changes</button>
+              <div class="save-msg" id="save-msg"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section danger-zone">
+          <h3>Danger Zone</h3>
+          <div class="settings-row">
+            <div><div class="settings-label">Clear All Tasks</div><div class="settings-hint">Permanently delete all your tasks</div></div>
+            <button class="btn-danger" id="clear-tasks-btn">Clear Tasks</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODALS -->
+
+  <!-- New Task -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header"><h2>New Task</h2><button class="modal-close" id="modal-close">✕</button></div>
+      <div class="modal-body">
+        <div class="form-group"><label>Task Title</label><input type="text" id="task-title" placeholder="e.g. Read Chapter 5" /></div>
+        <div class="form-row">
+          <div class="form-group"><label>Subject</label><input type="text" id="task-subject" placeholder="e.g. Mathematics" list="subject-datalist" /><datalist id="subject-datalist"></datalist></div>
+          <div class="form-group"><label>Priority</label><select id="task-priority"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Due Date</label><input type="date" id="task-due" /></div>
+          <div class="form-group"><label>Status</label><select id="task-status"><option value="todo">To-Do</option><option value="progress">In Progress</option><option value="done">Done</option></select></div>
+        </div>
+        <div class="form-group"><label>Notes</label><textarea id="task-notes" rows="3" placeholder="Optional notes…"></textarea></div>
+      </div>
+      <div class="modal-footer"><button class="btn-cancel" id="modal-cancel">Cancel</button><button class="btn-save" id="save-task">Save Task</button></div>
+    </div>
+  </div>
+
+  <!-- Edit Profile (from sidebar) -->
+  <div class="modal-overlay" id="profile-modal-overlay">
+    <div class="modal">
+      <div class="modal-header"><h2>Edit Profile</h2><button class="modal-close" id="pm-close">✕</button></div>
+      <div class="modal-body">
+        <div class="profile-pic-section compact">
+          <div class="profile-big-avatar" id="pm-avatar-text">?</div>
+          <img class="profile-big-photo" id="pm-avatar-photo" src="" alt="" style="display:none" />
+          <div class="profile-pic-actions">
+            <label class="upload-btn" for="pm-pic-input">📷 Change Photo</label>
+            <input type="file" id="pm-pic-input" accept="image/*" style="display:none" />
+            <button class="remove-photo-btn" id="pm-remove-photo">Remove</button>
+          </div>
+        </div>
+        <div class="settings-field-row">
+          <div class="form-group"><label>First Name</label><input type="text" id="pm-fname" /></div>
+          <div class="form-group"><label>Last Name</label><input type="text" id="pm-lname" /></div>
+        </div>
+        <div class="form-group"><label>Course / Major</label><input type="text" id="pm-course" /></div>
+        <div class="form-group"><label>Year</label>
+          <select id="pm-year"><option value="">Select…</option><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Postgrad</option></select>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn-cancel" id="pm-cancel">Cancel</button><button class="btn-save" id="pm-save">Save Profile</button></div>
+    </div>
+  </div>
+
+  <!-- Add Subject -->
+  <div class="modal-overlay" id="subject-modal-overlay">
+    <div class="modal small-modal">
+      <div class="modal-header"><h2>Add Subject</h2><button class="modal-close" id="sm-close">✕</button></div>
+      <div class="modal-body">
+        <div class="form-group"><label>Subject Name</label><input type="text" id="new-subject-name" placeholder="e.g. Linear Algebra" /></div>
+        <div class="form-group"><label>Color</label><div class="color-swatches" id="color-swatches"></div></div>
+      </div>
+      <div class="modal-footer"><button class="btn-cancel" id="sm-cancel">Cancel</button><button class="btn-save" id="sm-save">Add Subject</button></div>
+    </div>
+  </div>
+
+<script>
+// ══════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════
+const QUOTES = [
+  {text:"The secret of getting ahead is getting started.",author:"Mark Twain"},
+  {text:"It always seems impossible until it's done.",author:"Nelson Mandela"},
+  {text:"Push yourself, because no one else is going to do it for you.",author:"Unknown"},
+  {text:"Great things never came from comfort zones.",author:"Neil Strauss"},
+  {text:"Don't watch the clock; do what it does. Keep going.",author:"Sam Levenson"},
+  {text:"Believe you can and you're halfway there.",author:"Theodore Roosevelt"},
+];
+const SWATCHES = ["#6ee7b7","#93c5fd","#fca5a5","#fde68a","#c4b5fd","#f9a8d4","#6dd5ed","#fbbf24","#a3e635","#f87171"];
+const DEFAULT_SUBJECTS = [
+  {name:"Algorithms",color:"#6ee7b7"},{name:"Data Structures",color:"#93c5fd"},
+  {name:"Calculus II",color:"#fca5a5"},{name:"Physics",color:"#fde68a"},{name:"English Lit.",color:"#c4b5fd"},
+];
+
+let user, tasks = [], subjects = [], filter = "all", filter2 = "all", weekOffset = 0, swatchColor = SWATCHES[0];
+
+// ══════════════════════════════════════════════════
+//  BOOT
+// ══════════════════════════════════════════════════
+function init() {
+  user = JSON.parse(localStorage.getItem("sf_current_user") || "null");
+  if (!user) { location.href = "auth.html"; return; }
+
+  tasks    = JSON.parse(localStorage.getItem("sf_tasks_" + user.email) || "[]");
+  subjects = JSON.parse(localStorage.getItem("sf_subjects_" + user.email) || "null") || [...DEFAULT_SUBJECTS.map(s=>({...s}))];
+
+  applyTheme(localStorage.getItem("sf_theme") || "dark");
+  document.getElementById("today-date").textContent =
+    new Date().toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+  const q = QUOTES[Math.floor(Math.random()*QUOTES.length)];
+  document.getElementById("quote-text").textContent = q.text;
+  document.getElementById("quote-author").textContent = "— " + q.author;
+  document.getElementById("task-due").valueAsDate = new Date();
+
+  updateStreak();
+  renderUser();
+  renderSidebarSubjects();
+  buildSubjectDatalist();
+  buildSwatches();
+  renderAll();
+  bindEvents();
+}
+
+// ══════════════════════════════════════════════════
+//  THEME
+// ══════════════════════════════════════════════════
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  const icon = t === "dark" ? "🌙" : "☀️";
+  document.getElementById("theme-toggle").textContent = icon;
+  document.getElementById("theme-toggle-top").textContent = icon;
+  const cb = document.getElementById("settings-theme-toggle");
+  if (cb) cb.checked = t === "light";
+  localStorage.setItem("sf_theme", t);
+}
+function toggleTheme() {
+  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+}
+
+// ══════════════════════════════════════════════════
+//  USER
+// ══════════════════════════════════════════════════
+function initials(u) { return ((u.fname||"?")[0]+(u.lname?(u.lname[0]):"")).toUpperCase(); }
+
+function renderUser() {
+  const avatarText  = document.getElementById("user-avatar");
+  const avatarPhoto = document.getElementById("avatar-photo");
+  if (user.photo) {
+    avatarText.style.display  = "none";
+    avatarPhoto.style.display = "block";
+    avatarPhoto.src = user.photo;
+  } else {
+    avatarText.style.display  = "flex";
+    avatarText.textContent    = initials(user);
+    avatarPhoto.style.display = "none";
+  }
+  document.getElementById("user-name").textContent = (user.fname||"") + " " + (user.lname||"");
+  document.getElementById("user-meta").textContent = (user.course||"Student") + (user.year ? " · " + user.year : "");
+}
+
+function updateStreak() {
+  const today = new Date().toDateString();
+  const yest  = new Date(Date.now()-86400000).toDateString();
+  let {streakCount=0, lastLogin=""} = user;
+  if (lastLogin === today) {}
+  else if (lastLogin === yest) streakCount++;
+  else streakCount = 1;
+  user.lastLogin = today; user.streakCount = streakCount;
+  saveUser();
+  document.getElementById("streak-count").textContent = streakCount;
+}
+
+function saveUser() {
+  localStorage.setItem("sf_current_user", JSON.stringify(user));
+  const users = JSON.parse(localStorage.getItem("sf_users")||"[]");
+  const i = users.findIndex(u=>u.email===user.email);
+  if (i>-1) { users[i]=user; localStorage.setItem("sf_users",JSON.stringify(users)); }
+}
+
+function applyPhotoToEl(textEl, photoEl) {
+  if (user.photo) { textEl.style.display="none"; photoEl.style.display="block"; photoEl.src=user.photo; }
+  else { textEl.style.display="flex"; textEl.textContent=initials(user); photoEl.style.display="none"; }
+}
+
+// ══════════════════════════════════════════════════
+//  NAV
+// ══════════════════════════════════════════════════
+const PAGE_TITLES = {dashboard:"Dashboard",tasks:"All Tasks",schedule:"Weekly Schedule",subjects:"My Subjects",analytics:"Analytics",settings:"Settings"};
+
+function navigateTo(page) {
+  document.querySelectorAll(".nav-item[data-page]").forEach(n=>n.classList.toggle("active",n.dataset.page===page));
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  const el = document.getElementById("page-"+page); if(el) el.classList.add("active");
+  document.getElementById("page-title").textContent = PAGE_TITLES[page]||page;
+  const showSearch = page==="dashboard"||page==="tasks";
+  document.getElementById("search-wrap").style.display = showSearch?"flex":"none";
+  document.getElementById("open-modal").style.display  = showSearch?"inline-flex":"none";
+  if (page==="schedule")  renderSchedule();
+  if (page==="analytics") renderAnalytics();
+  if (page==="settings")  populateSettings();
+  if (page==="subjects")  renderSubjectsPage();
+  if (page==="tasks")     renderTaskList2();
+}
+
+// ══════════════════════════════════════════════════
+//  SUBJECTS
+// ══════════════════════════════════════════════════
+function saveSubjects() { localStorage.setItem("sf_subjects_"+user.email, JSON.stringify(subjects)); }
+function subjectColor(name) { return (subjects.find(s=>s.name===name)||{color:"#aaa"}).color; }
+
+function renderSidebarSubjects() {
+  document.getElementById("sidebar-subjects").innerHTML =
+    subjects.map(s=>`<div class="subject-tag" style="--sc:${s.color}">${s.name}</div>`).join("");
+}
+
+function buildSubjectDatalist() {
+  document.getElementById("subject-datalist").innerHTML = subjects.map(s=>`<option value="${s.name}">`).join("");
+}
+
+function buildSwatches() {
+  const c = document.getElementById("color-swatches");
+  SWATCHES.forEach(col=>{
+    const b = document.createElement("button");
+    b.className = "swatch"+(col===swatchColor?" selected":"");
+    b.style.background = col; b.dataset.color = col;
+    b.onclick = () => { swatchColor=col; document.querySelectorAll(".swatch").forEach(x=>x.classList.remove("selected")); b.classList.add("selected"); };
+    c.appendChild(b);
+  });
+}
+
+function renderSubjectsPage() {
+  const g = document.getElementById("subjects-grid");
+  g.innerHTML = subjects.map((s,i)=>{
+    const st = tasks.filter(t=>t.subject===s.name);
+    const done = st.filter(t=>t.status==="done").length;
+    const pct = st.length?Math.round(done/st.length*100):0;
+    return `<div class="subject-card" style="--sc:${s.color}">
+      <div class="subject-card-header">
+        <div class="subject-dot" style="background:${s.color}"></div>
+        <span class="subject-card-name">${s.name}</span>
+        <button class="subject-remove" data-si="${i}">✕</button>
+      </div>
+      <div class="subject-stats"><span>${st.length} tasks</span><span>${done} done</span></div>
+      <div class="subject-bar-wrap"><div class="subject-bar-fill" style="width:${pct}%;background:${s.color}"></div></div>
+      <div class="subject-pct">${pct}% complete</div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll(".subject-remove").forEach(btn=>{
+    btn.onclick = ()=>{ subjects.splice(Number(btn.dataset.si),1); saveSubjects(); renderSidebarSubjects(); buildSubjectDatalist(); renderSubjectsPage(); };
+  });
+}
+
+// ══════════════════════════════════════════════════
+//  TASK RENDERING
+// ══════════════════════════════════════════════════
+function saveTasks() { localStorage.setItem("sf_tasks_"+user.email, JSON.stringify(tasks)); }
+
+function renderAll() { renderTaskList1(); renderStats(); renderProgress(); renderDeadlines(); }
+
+function taskCard(t) {
+  const color = subjectColor(t.subject);
+  return `<div class="task-card priority-${t.priority}${t.status==="done"?" done":""}" style="animation-delay:0s">
+    <div class="task-left">
+      <button class="task-check${t.status==="done"?" checked":""}" data-id="${t.id}">${t.status==="done"?"✓":""}</button>
+      <div class="task-info">
+        <div class="task-title-row">
+          <span class="task-name">${t.title}</span>
+          <span class="priority-badge p-${t.priority}">${t.priority}</span>
+        </div>
+        <div class="task-meta">
+          <span class="subject-chip" style="--sc:${color}">${t.subject}</span>
+          <span class="due-chip${isOverdue(t)?" overdue":""}">📅 ${fmtDue(t.due)}</span>
+          <span class="status-chip s-${t.status}">${statusLbl(t.status)}</span>
+        </div>
+        ${t.notes?`<div class="task-notes">${t.notes}</div>`:""}
+      </div>
+    </div>
+    <div class="task-actions">
+      <button class="action-btn" data-action="progress" data-id="${t.id}" title="In Progress">◑</button>
+      <button class="action-btn" data-action="done"     data-id="${t.id}" title="Done">✓</button>
+      <button class="action-btn danger" data-action="delete" data-id="${t.id}" title="Delete">✕</button>
+    </div>
+  </div>`;
+}
+
+function renderList(listId, emptyId, f, search) {
+  const list = document.getElementById(listId), empty = document.getElementById(emptyId);
+  if (!list) return;
+  const filtered = tasks.filter(t=>(f==="all"||t.status===f)&&(!search||t.title.toLowerCase().includes(search)||t.subject.toLowerCase().includes(search)));
+  list.innerHTML = filtered.map(taskCard).join("");
+  empty.style.display = filtered.length===0?"flex":"none";
+  // Re-bind actions inside this list
+  list.querySelectorAll("[data-action]").forEach(btn=>{
+    btn.onclick = ()=>{
+      const tid=Number(btn.dataset.id), task=tasks.find(t=>t.id===tid); if(!task) return;
+      if (btn.dataset.action==="delete") tasks=tasks.filter(t=>t.id!==tid);
+      else task.status=btn.dataset.action==="progress"?"progress":"done";
+      saveTasks(); renderAll(); renderTaskList2(); renderAnalytics();
+    };
+  });
+  list.querySelectorAll(".task-check").forEach(chk=>{
+    chk.onclick = ()=>{
+      const task=tasks.find(t=>t.id===Number(chk.dataset.id)); if(!task) return;
+      task.status=task.status==="done"?"todo":"done";
+      saveTasks(); renderAll(); renderTaskList2(); renderAnalytics();
+    };
+  });
+}
+
+function renderTaskList1() {
+  renderList("task-list","empty-state",filter,document.getElementById("search-input").value.toLowerCase());
+}
+function renderTaskList2() {
+  renderList("task-list-2","empty-state-2",filter2,document.getElementById("search-input").value.toLowerCase());
+}
+
+function renderStats() {
+  const total=tasks.length,done=tasks.filter(t=>t.status==="done").length;
+  document.getElementById("stat-total").textContent    = total;
+  document.getElementById("stat-done").textContent     = done;
+  document.getElementById("stat-progress").textContent = tasks.filter(t=>t.status==="progress").length;
+  document.getElementById("stat-overdue").textContent  = tasks.filter(isOverdue).length;
+}
+function renderProgress() {
+  const total=tasks.length,done=tasks.filter(t=>t.status==="done").length;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById("ring-fill").style.strokeDashoffset=314-(314*pct/100);
+  document.getElementById("ring-pct").textContent=pct+"%";
+}
+function renderDeadlines() {
+  const dl=document.getElementById("deadline-list");
+  const sorted=[...tasks].filter(t=>t.status!=="done").sort((a,b)=>new Date(a.due)-new Date(b.due)).slice(0,4);
+  dl.innerHTML=sorted.length===0?`<p class="no-deadlines">No upcoming deadlines 🎉</p>`:
+    sorted.map(t=>`<div class="deadline-item">
+      <div class="deadline-dot" style="background:${subjectColor(t.subject)}"></div>
+      <div class="deadline-info">
+        <span class="deadline-name">${t.title}</span>
+        <span class="deadline-date${isOverdue(t)?" overdue":""}">${fmtDue(t.due)}</span>
+      </div></div>`).join("");
+}
+
+// ══════════════════════════════════════════════════
+//  SCHEDULE
+// ══════════════════════════════════════════════════
+function renderSchedule() {
+  const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], today=new Date();
+  const start=new Date(today); start.setDate(today.getDate()-today.getDay()+weekOffset*7);
+  const dates=Array.from({length:7},(_,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);return d;});
+  document.getElementById("week-label").textContent=
+    dates[0].toLocaleDateString("en-US",{month:"short",day:"numeric"})+" – "+
+    dates[6].toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+  document.getElementById("schedule-grid").innerHTML=dates.map(d=>{
+    const ds=d.toISOString().slice(0,10), isToday=d.toDateString()===today.toDateString();
+    const dt=tasks.filter(t=>t.due===ds);
+    return `<div class="schedule-col${isToday?" today":""}">
+      <div class="schedule-day-label">
+        <span class="day-name">${DAYS[d.getDay()]}</span>
+        <span class="day-num${isToday?" today-num":""}">${d.getDate()}</span>
+      </div>
+      <div class="schedule-tasks">${dt.length===0?`<div class="schedule-empty">—</div>`:
+        dt.map(t=>`<div class="schedule-task-pill s-${t.status}" style="border-left:3px solid ${subjectColor(t.subject)}">
+          <span class="pill-name">${t.title}</span>
+          <span class="pill-status">${statusLbl(t.status)}</span>
+        </div>`).join("")}</div>
+    </div>`;
+  }).join("");
+}
+
+// ══════════════════════════════════════════════════
+//  ANALYTICS
+// ══════════════════════════════════════════════════
+function renderAnalytics() {
+  const total=tasks.length,done=tasks.filter(t=>t.status==="done").length;
+  const pct=total?Math.round(done/total*100):0;
+  const bigPct=document.getElementById("big-pct"); if(bigPct) bigPct.textContent=pct+"%";
+
+  const sb=document.getElementById("subject-breakdown");
+  if(sb) sb.innerHTML=subjects.map(s=>{
+    const st=tasks.filter(t=>t.subject===s.name);
+    const sd=st.filter(t=>t.status==="done").length;
+    const p=st.length?Math.round(sd/st.length*100):0;
+    return `<div class="breakdown-row"><span class="breakdown-label">${s.name}</span>
+      <div class="breakdown-bar"><div class="breakdown-fill" style="width:${p}%;background:${s.color}"></div></div>
+      <span class="breakdown-num">${sd}/${st.length}</span></div>`;
+  }).join("")||`<p class="no-deadlines">No data yet</p>`;
+
+  const pb=document.getElementById("priority-breakdown");
+  if(pb) pb.innerHTML=[{k:"high",l:"High",c:"var(--red)"},{k:"medium",l:"Medium",c:"var(--amber)"},{k:"low",l:"Low",c:"var(--green)"}].map(p=>{
+    const cnt=tasks.filter(t=>t.priority===p.k).length;
+    const bw=total?Math.round(cnt/total*100):0;
+    return `<div class="breakdown-row"><span class="breakdown-label">${p.l}</span>
+      <div class="breakdown-bar"><div class="breakdown-fill" style="width:${bw}%;background:${p.c}"></div></div>
+      <span class="breakdown-num">${cnt}</span></div>`;
+  }).join("");
+
+  const bc=document.getElementById("bar-chart");
+  if(bc){
+    const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d;});
+    const maxV=Math.max(1,...days.map(d=>tasks.filter(t=>t.due===d.toISOString().slice(0,10)&&t.status==="done").length));
+    bc.innerHTML=`<div class="bar-group">${days.map(d=>{
+      const ds=d.toISOString().slice(0,10);
+      const c=tasks.filter(t=>t.due===ds&&t.status==="done").length;
+      const h=Math.round(c/maxV*100);
+      const isT=d.toDateString()===new Date().toDateString();
+      return `<div class="bar-col"><div class="bar-val">${c||""}</div>
+        <div class="bar-fill${isT?" bar-today":""}" style="height:${Math.max(h,4)}px"></div>
+        <div class="bar-label">${d.toLocaleDateString("en-US",{weekday:"short"})}</div></div>`;
+    }).join("")}</div>`;
+  }
+}
+
+// ══════════════════════════════════════════════════
+//  SETTINGS
+// ══════════════════════════════════════════════════
+function populateSettings() {
+  document.getElementById("settings-fname").value  = user.fname||"";
+  document.getElementById("settings-lname").value  = user.lname||"";
+  document.getElementById("settings-email").value  = user.email||"";
+  document.getElementById("settings-course").value = user.course||"";
+  document.getElementById("settings-year").value   = user.year||"";
+  const t=localStorage.getItem("sf_theme")||"dark";
+  document.getElementById("settings-theme-toggle").checked = t==="light";
+  applyPhotoToEl(document.getElementById("settings-avatar-text"),document.getElementById("settings-avatar-photo"));
+}
+
+// ══════════════════════════════════════════════════
+//  BIND ALL EVENTS
+// ══════════════════════════════════════════════════
+function bindEvents() {
+  // Theme
+  document.getElementById("theme-toggle").onclick     = toggleTheme;
+  document.getElementById("theme-toggle-top").onclick = toggleTheme;
+  document.getElementById("settings-theme-toggle").onchange = e => applyTheme(e.target.checked?"light":"dark");
+
+  // Nav
+  document.querySelectorAll(".nav-item[data-page]").forEach(n=>{
+    n.onclick = e=>{
+      e.preventDefault(); navigateTo(n.dataset.page);
+      document.getElementById("sidebar").classList.remove("mobile-open");
+      document.getElementById("mobile-overlay").classList.remove("visible");
+    };
+  });
+
+  // Mobile menu
+  document.getElementById("mobile-menu-btn").onclick = ()=>{
+    document.getElementById("sidebar").classList.toggle("mobile-open");
+    document.getElementById("mobile-overlay").classList.toggle("visible");
+  };
+  document.getElementById("mobile-overlay").onclick = ()=>{
+    document.getElementById("sidebar").classList.remove("mobile-open");
+    document.getElementById("mobile-overlay").classList.remove("visible");
+  };
+
+  // Logout
+  document.getElementById("logout-btn").onclick = e=>{
+    e.preventDefault(); localStorage.removeItem("sf_current_user"); location.href="auth.html";
+  };
+
+  // Search
+  document.getElementById("search-input").oninput = ()=>{ renderTaskList1(); renderTaskList2(); };
+
+  // Filters dashboard
+  document.querySelectorAll(".filter-btn[data-filter]").forEach(b=>{
+    b.onclick = ()=>{
+      document.querySelectorAll(".filter-btn[data-filter]").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active"); filter=b.dataset.filter; renderTaskList1();
+    };
+  });
+  // Filters tasks page
+  document.querySelectorAll(".filter-btn2[data-f2]").forEach(b=>{
+    b.onclick = ()=>{
+      document.querySelectorAll(".filter-btn2[data-f2]").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active"); filter2=b.dataset.f2; renderTaskList2();
+    };
+  });
+
+  // Schedule nav
+  document.getElementById("prev-week").onclick = ()=>{ weekOffset--; renderSchedule(); };
+  document.getElementById("next-week").onclick = ()=>{ weekOffset++; renderSchedule(); };
+
+  // Add Task Modal
+  document.getElementById("open-modal").onclick = ()=>document.getElementById("modal-overlay").classList.add("open");
+  document.getElementById("modal-close").onclick  = closeTaskModal;
+  document.getElementById("modal-cancel").onclick = closeTaskModal;
+  document.getElementById("modal-overlay").onclick = e=>{ if(e.target===document.getElementById("modal-overlay")) closeTaskModal(); };
+  document.getElementById("save-task").onclick = saveTask;
+
+  // Profile modal (sidebar click)
+  document.getElementById("profile-card").onclick = openProfileModal;
+  document.getElementById("pm-close").onclick   = closeProfileModal;
+  document.getElementById("pm-cancel").onclick  = closeProfileModal;
+  document.getElementById("profile-modal-overlay").onclick = e=>{ if(e.target===document.getElementById("profile-modal-overlay")) closeProfileModal(); };
+  document.getElementById("pm-pic-input").onchange = e => handlePhotoUpload(e, "pm-avatar-text","pm-avatar-photo");
+  document.getElementById("pm-remove-photo").onclick = ()=>{ user.photo=null; applyPhotoToEl(document.getElementById("pm-avatar-text"),document.getElementById("pm-avatar-photo")); };
+  document.getElementById("pm-save").onclick = saveProfileModal;
+
+  // Profile photo – settings
+  document.getElementById("profile-pic-input").onchange = e => handlePhotoUpload(e,"settings-avatar-text","settings-avatar-photo");
+  document.getElementById("remove-photo-btn").onclick = ()=>{ user.photo=null; applyPhotoToEl(document.getElementById("settings-avatar-text"),document.getElementById("settings-avatar-photo")); populateSettings(); renderUser(); };
+  document.getElementById("save-profile-btn").onclick = saveProfileSettings;
+  document.getElementById("clear-tasks-btn").onclick = ()=>{
+    if(!confirm("Delete ALL tasks? This cannot be undone.")) return;
+    tasks=[]; saveTasks(); renderAll(); renderAnalytics(); toast("All tasks cleared.");
+  };
+
+  // Subject modal
+  document.getElementById("add-subject-btn").onclick = ()=>{ document.getElementById("new-subject-name").value=""; document.getElementById("subject-modal-overlay").classList.add("open"); };
+  document.getElementById("sm-close").onclick  = ()=>document.getElementById("subject-modal-overlay").classList.remove("open");
+  document.getElementById("sm-cancel").onclick = ()=>document.getElementById("subject-modal-overlay").classList.remove("open");
+  document.getElementById("sm-save").onclick = ()=>{
+    const name=document.getElementById("new-subject-name").value.trim(); if(!name) return;
+    if(subjects.find(s=>s.name===name)){toast("Subject already exists!");return;}
+    subjects.push({name,color:swatchColor}); saveSubjects(); renderSidebarSubjects(); buildSubjectDatalist(); renderSubjectsPage();
+    document.getElementById("subject-modal-overlay").classList.remove("open"); toast("Subject added! ✓");
+  };
+
+  // ESC closes modals
+  document.addEventListener("keydown", e=>{
+    if(e.key==="Escape"){ closeTaskModal(); closeProfileModal(); document.getElementById("subject-modal-overlay").classList.remove("open"); }
+    if(e.key==="Enter"&&document.getElementById("modal-overlay").classList.contains("open")) saveTask();
+  });
+}
+
+// ══════════════════════════════════════════════════
+//  MODAL HELPERS
+// ══════════════════════════════════════════════════
+function closeTaskModal() {
+  document.getElementById("modal-overlay").classList.remove("open");
+  ["task-title","task-notes","task-subject"].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=""; });
+}
+
+function saveTask() {
+  const title=document.getElementById("task-title").value.trim(); if(!title){document.getElementById("task-title").focus();return;}
+  const subj=document.getElementById("task-subject").value.trim()||"General";
+  const newTask={id:Date.now(),title,subject:subj,priority:document.getElementById("task-priority").value,due:document.getElementById("task-due").value,status:document.getElementById("task-status").value,notes:document.getElementById("task-notes").value.trim()};
+  tasks.push(newTask);
+  if(!subjects.find(s=>s.name===subj)){
+    subjects.push({name:subj,color:SWATCHES[subjects.length%SWATCHES.length]});
+    saveSubjects(); renderSidebarSubjects(); buildSubjectDatalist();
+  }
+  saveTasks(); renderAll(); renderTaskList2(); renderAnalytics(); closeTaskModal(); toast("Task added! ✓");
+}
+
+function openProfileModal() {
+  document.getElementById("pm-fname").value  = user.fname||"";
+  document.getElementById("pm-lname").value  = user.lname||"";
+  document.getElementById("pm-course").value = user.course||"";
+  document.getElementById("pm-year").value   = user.year||"";
+  applyPhotoToEl(document.getElementById("pm-avatar-text"),document.getElementById("pm-avatar-photo"));
+  document.getElementById("profile-modal-overlay").classList.add("open");
+}
+function closeProfileModal() { document.getElementById("profile-modal-overlay").classList.remove("open"); }
+
+function saveProfileModal() {
+  const fname=document.getElementById("pm-fname").value.trim(); if(!fname){document.getElementById("pm-fname").focus();return;}
+  user.fname=fname; user.lname=document.getElementById("pm-lname").value.trim();
+  user.course=document.getElementById("pm-course").value.trim(); user.year=document.getElementById("pm-year").value;
+  saveUser(); renderUser(); closeProfileModal(); toast("Profile updated! ✓");
+}
+
+function saveProfileSettings() {
+  const fname=document.getElementById("settings-fname").value.trim(); if(!fname){document.getElementById("settings-fname").focus();return;}
+  user.fname=fname; user.lname=document.getElementById("settings-lname").value.trim();
+  user.email=document.getElementById("settings-email").value.trim();
+  user.course=document.getElementById("settings-course").value.trim(); user.year=document.getElementById("settings-year").value;
+  saveUser(); renderUser();
+  const msg=document.getElementById("save-msg"); msg.textContent="✓ Changes saved!"; msg.className="save-msg success";
+  setTimeout(()=>{msg.textContent="";msg.className="save-msg";},3000);
+}
+
+function handlePhotoUpload(e, textId, photoId) {
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    user.photo=ev.target.result;
+    applyPhotoToEl(document.getElementById(textId),document.getElementById(photoId));
+    // Also sync sidebar and settings preview
+    applyPhotoToEl(document.getElementById("user-avatar"),document.getElementById("avatar-photo"));
+    if(document.getElementById("settings-avatar-text"))
+      applyPhotoToEl(document.getElementById("settings-avatar-text"),document.getElementById("settings-avatar-photo"));
+  };
+  reader.readAsDataURL(file);
+}
+
+// ══════════════════════════════════════════════════
+//  UTILITIES
+// ══════════════════════════════════════════════════
+function isOverdue(t) { return t.status!=="done"&&t.due&&new Date(t.due)<new Date(new Date().toDateString()); }
+function fmtDue(due) {
+  if(!due) return "No date";
+  const d=new Date(due+"T00:00:00"),today=new Date(new Date().toDateString());
+  const diff=Math.round((d-today)/86400000);
+  if(diff===0) return "Today"; if(diff===1) return "Tomorrow"; if(diff===-1) return "Yesterday";
+  if(diff<0) return `${Math.abs(diff)}d overdue`;
+  return d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+}
+function statusLbl(s) { return {todo:"To-Do",progress:"In Progress",done:"Done"}[s]||s; }
+
+function toast(msg) {
+  let t=document.getElementById("sf-toast");
+  if(!t){t=document.createElement("div");t.id="sf-toast";document.body.appendChild(t);t.className="sf-toast";}
+  t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),2500);
+}
+
+init();
+</script>
+</body>
+</html>
